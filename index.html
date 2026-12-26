@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arush Sharma - Book an Edit</title>
+<meta name="claude:search" content="Price list and booking request page for Arush Sharma's video editing services. Visitors add services, see a live estimate, then copy or email the request. Animated dark navy and gold design with a film-timeline motion header.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Manrope:wght@400;600;800&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a101d;--ink:#f5f0e4;--mute:#9da8bf;--gold:#dcb660;--hi:#fbe7ad;--line:rgba(220,182,96,.2)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:hidden;padding-bottom:110px}
+main{max-width:640px;margin:auto;padding:0 18px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600}
+a{color:var(--gold)}p{color:var(--mute)}
+.mono{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.glow{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.22;z-index:-1;background:#2f5bd0;top:-120px;left:-140px;animation:drift 12s ease-in-out infinite alternate}
+.glow.b{background:var(--gold);opacity:.13;top:55%;left:55%;animation-duration:16s}
+@keyframes drift{to{transform:translate(120px,100px) scale(1.2)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="glow b"></div>
+<main>
+
+<style>
+header{padding:34px 0 10px}
+.rec{display:flex;justify-content:space-between}
+.rec i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff5a4f;margin-right:8px;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+h1{font-size:clamp(2.6rem,12vw,4.2rem);line-height:1.02;margin:22px 0 14px}
+h1 span{display:block;overflow:hidden;padding-bottom:4px}
+h1 b{display:block;font-weight:600;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+h1 span:nth-child(2) b{animation-delay:.15s}
+h1 em{display:block;animation:up .9s .3s cubic-bezier(.2,.8,.2,1) both,shine 4s linear infinite;background:linear-gradient(100deg,var(--gold) 35%,#fff6d8 50%,var(--gold) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes up{from{transform:translateY(110%)}}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+.tl{position:relative;border:1px solid var(--line);border-radius:14px;padding:12px;margin:22px 0;background:rgba(255,255,255,.03)}
+.track{display:flex;gap:4px;height:18px;margin-bottom:6px}
+.track i{border-radius:4px;background:linear-gradient(90deg,#27447f,#3960a8)}
+.track.g i{background:linear-gradient(90deg,#8a6c2a,var(--gold))}
+.wave{display:flex;align-items:center;gap:3px;height:30px}
+.wave i{flex:1;background:var(--gold);opacity:.55;border-radius:2px;height:100%;animation:wave 1s ease-in-out infinite alternate}
+@keyframes wave{from{transform:scaleY(.15)}}
+.head{position:absolute;top:4px;bottom:4px;width:2px;background:var(--hi);box-shadow:0 0 12px var(--gold);animation:play 5s linear infinite}
+@keyframes play{from{left:12px}to{left:calc(100% - 14px)}}
+.marq{overflow:hidden;border-block:1px solid var(--line);margin:0 -18px;padding:10px 0;white-space:nowrap}
+.marq div{display:inline-block;animation:marq 18s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+</style>
+<header>
+<div class="rec mono"><span><i></i>Open for new edits</span><span id="tc">00:00:00:00</span></div>
+<h1><span><b>Your footage,</b></span><span><em>cut to impress.</em></span></h1>
+<p>I'm Arush Sharma, a video editor in Agra. Send rough footage or just an idea.</p>
+<p><a href="https://portfolio-ve-t62q.onrender.com">Watch my work →</a></p>
+<div class="tl" aria-hidden="true">
+<div class="track"><i style="flex:3"></i><i style="flex:2"></i><i style="flex:4"></i><i style="flex:1"></i></div>
+<div class="track g"><i style="flex:1"></i><i style="flex:3"></i><i style="flex:2"></i></div>
+<div class="wave" id="wave"></div><div class="head"></div>
+</div>
+</header>
+<div class="marq mono" aria-hidden="true"><div id="marq"></div></div>
+
+<style>
+h2{font-size:1.7rem;margin:4px 0 16px}
+section{margin-top:44px}
+.card{display:flex;align-items:center;gap:12px;padding:16px;margin-bottom:10px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.015));transition:border-color .3s,transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-3px)}
+.card.on{border-color:var(--gold);box-shadow:0 0 28px rgba(220,182,96,.18)}
+.card .n{flex:1;font-weight:600;font-size:.95rem}.card .n small{display:block;font:600 1.3rem Fraunces,Georgia,serif;color:var(--gold)}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);font-size:1.2rem;cursor:pointer}
+.step button:active{background:var(--gold);color:#111;transform:scale(.9)}
+.step output{min-width:18px;text-align:center;font-family:'DM Mono',monospace}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px}
+input:focus,textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(220,182,96,.18)}
+.check{display:flex;gap:10px;align-items:center;margin:14px 0}.check input{width:20px;height:20px;margin:0;accent-color:var(--gold)}
+.cta{position:relative;overflow:hidden;width:100%;border:0;border-radius:14px;padding:16px;font:800 1rem Manrope,system-ui,sans-serif;color:#141006;background:linear-gradient(90deg,var(--gold),var(--hi),var(--gold));cursor:pointer}
+.cta::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:sweep 2.8s infinite}
+@keyframes sweep{from{transform:translateX(-120%)}60%,to{transform:translateX(300%)}}
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.terms div{border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--mute);font-size:.85rem}.terms b{display:block;font:600 1.6rem Fraunces,Georgia,serif;color:var(--gold)}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;max-width:616px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(16,25,45,.88);backdrop-filter:blur(14px)}
+#total{display:block;font:600 1.7rem Fraunces,Georgia,serif;color:var(--hi)}
+.bar a{background:var(--gold);color:#141006;text-decoration:none;font-weight:800;border-radius:10px;padding:11px 18px}
+</style>
+<section>
+<div class="mono">01 · Price list</div><h2>Build your edit</h2>
+<div id="list"></div>
+<label class="check"><input type="checkbox" id="urgent"> Urgent delivery (+30%)</label>
+</section>
+<section id="book" class="reveal">
+<div class="mono">02 · Booking</div><h2>Tell me about it</h2>
+<form id="f">
+<input id="name" placeholder="Your name" aria-label="Your name" required>
+<input id="contact" placeholder="Phone or email" aria-label="Phone or email" required>
+<textarea id="brief" rows="4" placeholder="Video idea, deadline, footage link" aria-label="Project details"></textarea>
+<a class="cta" id="send" href="https://wa.me/919259619438" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Create booking request</a>
+<p>WhatsApp will open with your details filled in. Tap <b>Send</b> there to complete the booking.</p>
+</form>
+</section>
+<section class="reveal">
+<div class="mono">03 · Terms</div><h2>Simple and clear</h2>
+<div class="terms"><div><b>50%</b>advance to start</div><div><b>2</b>revisions included</div><div><b>48–72h</b>about, per reel</div><div><b>+30%</b>for urgent work</div></div>
+<p>Final quote is confirmed after seeing your footage.</p>
+</section>
+<section class="reveal">
+<div class="mono">04 · My info</div><h2>Connect with me</h2>
+<p>Instagram: <a href="https://instagram.com/arush_sharma023" target="_blank" rel="noopener">@arush_sharma023</a></p>
+<p>Email: <a href="mailto:sharmaarush774@gmail.com" target="_blank" rel="noopener">sharmaarush774@gmail.com</a></p>
+</section>
+</main>
+<div class="bar"><div><span class="mono">Estimate</span><span id="total">₹0</span></div><a href="#book" id="go">Book now</a></div>
+
+<script>
+const S=[["Basic reel (cuts, captions), 15–60s",800],["Premium reel (motion graphics, titles)",1500],["Promo or ad film, up to 90s",3000],["Long-form YouTube, 3–15 min",1800,"from "],["Script and shot plan (Hinglish)",500],["Monthly pack: 8 basic reels",5600],["Monthly pack: 15 basic reels",10000]];
+const $=id=>document.getElementById(id),rs=n=>"₹"+n.toLocaleString("en-IN");
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let q=S.map(()=>0),shown=0,raf;
+$("wave").innerHTML=Array.from({length:40},(_,i)=>`<i style="animation-delay:-${(i*7%10)/10}s;animation-duration:${.6+(i%5)/8}s"></i>`).join("");
+$("marq").innerHTML="Reels ✦ Promos ✦ Ad films ✦ Motion titles ✦ YouTube ✦ Captions ✦ ".repeat(4);
+$("list").innerHTML=S.map((s,i)=>`<div class="card reveal" id="c${i}"><div class="n">${s[0]}<small>${s[2]||""}${rs(s[1])}</small></div><div class="step"><button type="button" data-i="${i}" data-d="-1" aria-label="Remove ${s[0]}">−</button><output id="q${i}">0</output><button type="button" data-i="${i}" data-d="1" aria-label="Add ${s[0]}">+</button></div></div>`).join("");
+function total(){let t=S.reduce((a,s,i)=>a+s[1]*q[i],0);if($("urgent").checked)t=Math.round(t*1.3);return t}
+function update(){q.forEach((n,i)=>{$("q"+i).textContent=n;$("c"+i).classList.toggle("on",n>0)});link();
+cancelAnimationFrame(raf);const from=shown,to=total(),t0=performance.now();
+if(calm){shown=to;$("total").textContent=rs(to);return}
+const tick=t=>{const p=Math.min(1,Math.max(0,(t-t0)/450));shown=Math.round(from+(to-from)*p);$("total").textContent=rs(shown);if(p<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
+$("list").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;q[i]=Math.min(99,Math.max(0,q[i]+ +b.dataset.d));update()};
+$("urgent").onchange=update;$("f").oninput=link;
+$("go").onclick=e=>{e.preventDefault();$("book").scrollIntoView({behavior:"smooth"})};
+function link(){
+const items=S.map((s,i)=>q[i]?`- ${s[0]} x ${q[i]}`:"").filter(Boolean);
+const m=`Hi Arush, I'd like to book an edit.\nName: ${$("name").value}\nContact: ${$("contact").value}\n${items.join("\n")||"- Not sure yet, please suggest"}\n${$("urgent").checked?"Urgent delivery\n":""}Estimate: ${rs(total())}\nDetails: ${$("brief").value}`;
+$("send").href="https://wa.me/919259619438?text="+encodeURIComponent(m)}
+$("send").onclick=e=>{if(!$("f").reportValidity()){e.preventDefault();return}link()};
+$("f").onsubmit=e=>{e.preventDefault();$("send").click()};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}));
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+const t0=Date.now(),p=n=>String(n).padStart(2,"0");
+if(!calm)setInterval(()=>{const d=Date.now()-t0;$("tc").textContent=`00:${p(d/60000%60|0)}:${p(d/1000%60|0)}:${p(d%1000/40|0)}`},80);
+const F=["name","contact","brief"];
+const start=d=>{if(d.q){q=d.q.slice(0,S.length);F.forEach(k=>$(k).value=d[k]||"");$("urgent").checked=d.u;update()}};
+window.claude?.hot?.snapshot(()=>({q,u:$("urgent").checked,name:$("name").value,contact:$("contact").value,brief:$("brief").value}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
